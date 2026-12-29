@@ -229,6 +229,10 @@ struct LocalPlaylistsListView: View {
 struct LocalPlaylistDetailView: View {
     let playlistID: String
 
+    init(playlistID: String) {
+        self.playlistID = playlistID
+    }
+
     @ObservedObject private var store = LocalPlaylistStore.shared
     @EnvironmentObject private var player: PlayerService
     @ObservedObject private var settings = SettingsManager.shared

@@ -738,7 +738,8 @@ extension DLNACastController {
     /// 本机局域网 IPv4（优先 en0 / 私网地址）。
     nonisolated static func localIPv4() -> (ip: String, netmask: String)? {
         let all = ipv4Interfaces()
-        return all.first(where: { $0.name == "en0" }) ?? all.first
+        let picked = all.first(where: { $0.name == "en0" }) ?? all.first
+        return picked.map { (ip: $0.ip, netmask: $0.netmask) }
     }
 
     /// 挑与音箱同网段的本机 IP，音箱才够得到中继地址。
